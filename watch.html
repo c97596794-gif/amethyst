@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Amethyst</title>
+    <title>amethyst test (v0.0.02)</title>
 
     <style>
         body {
@@ -16,7 +16,7 @@
 </head>
 <body>
 
-    <h2 id="videoTitle">Loading video...</h2>
+    <h2 id="videoTitle">loading video...</h2>
 
     <video id="player" controls width="640"></video>
 
@@ -30,13 +30,13 @@
 
         if (!videoId) {
             document.getElementById("status").textContent =
-                "No video ID provided.";
+                "no video id provided";
         } else {
 
             fetch(new URL("videos.json", repoBase))
                 .then(response => {
                     if (!response.ok) {
-                        throw new Error("Could not load videos.json");
+                        throw new Error("couldn't load videos.json");
                     }
 
                     return response.json();
@@ -45,7 +45,7 @@
                     const video = videos.find(v => v.fileId === videoId);
 
                     if (!video) {
-                        throw new Error("Video not found.");
+                        throw new Error("video not found");
                     }
 
                     document.title = video.title;
@@ -61,7 +61,7 @@
 
                     player.onerror = () => {
                         document.getElementById("status").textContent =
-                            "Could not play video. Check the filename.";
+                            "couldn't play video, maybe check the filename?";
                     };
                 })
                 .catch(error => {
