@@ -16,15 +16,18 @@
 </head>
 <body>
 
-    <p id="videoCount">loading videos...</p>
+    <p id="videoCount">Loading videos...</p>
 
     <div id="videos"></div>
 
     <script>
-        fetch("videos.json")
+        // Look specifically inside the Amethyst GitHub repository's Pages site.
+        const videosURL = window.location.origin + "/amethyst/videos.json";
+
+        fetch(videosURL, { cache: "no-store" })
             .then(response => {
                 if (!response.ok) {
-                    throw new Error("couldn't load videos.");
+                    throw new Error("HTTP " + response.status);
                 }
 
                 return response.json();
@@ -48,7 +51,7 @@
             })
             .catch(error => {
                 document.getElementById("videoCount").textContent =
-                    "couldn't load videos";
+                    "Couldn't load videos: " + error.message;
 
                 console.error(error);
             });
