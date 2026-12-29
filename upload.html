@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>upload</title>
+    <style>
+        body {
+            background: black;
+            color: white;
+        }
+
+        a {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <input
+        type="text"
+        id="videoTitle"
+        placeholder="Video title"
+    >
+
+    <br><br>
+
+    <input
+        type="file"
+        id="fileInput"
+        accept="video/*"
+        hidden
+    >
+
+    <button id="addButton">add</button>
+    <button id="uploadButton">upload</button>
+
+    <p id="fileName">no file selected</p>
+    <p id="status"></p>
+
+    <script>
+        const fileInput = document.getElementById("fileInput");
+        const titleInput = document.getElementById("videoTitle");
+
+        let selectedFile = null;
+
+        document.getElementById("addButton").onclick = () => {
+            fileInput.click();
+        };
+
+        fileInput.onchange = () => {
+            selectedFile = fileInput.files[0] || null;
+
+            document.getElementById("fileName").textContent =
+                selectedFile ? selectedFile.name : "no title selected";
+        };
+
+        document.getElementById("uploadButton").onclick = () => {
+            const title = titleInput.value.trim();
+
+            if (!title) {
+                document.getElementById("status").textContent =
+                    "enter a title";
+                return;
+            }
+
+            if (!selectedFile) {
+                document.getElementById("status").textContent =
+                    "select a video";
+                return;
+            }
+
+            document.getElementById("status").textContent =
+                "ready 2 uploadz: " + title;
+        };
+    </script>
+
+</body>
+</html>
