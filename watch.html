@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Amethyst</title>
+
+    <style>
+        body {
+            background: black;
+            color: white;
+        }
+
+        a {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h2 id="videoTitle">Loading video...</h2>
+
+    <video id="player" controls width="640"></video>
+
+    <p id="status"></p>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const videoId = params.get("id");
+
+        const repoBase = new URL("./", window.location.href);
+
+        if (!videoId) {
+            document.getElementById("status").textContent =
+                "No video ID provided.";
+        } else {
+
+            fetch(new URL("videos.json", repoBase))
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Could not load videos.json");
+                    }
+
+                    return response.json();
+                })
+                .then(videos => {
+                    const video = videos.find(v => v.fileId === videoId);
+
+                    if (!video) {
+                        throw new Error("Video not found.");
+                    }
+
+                    document.title = video.title;
+                    document.getElementById("videoTitle").textContent =
+                        video.title;
+
+                    const player = document.getElementById("player");
+
+                    player.src = new URL(
+                        encodeURIComponent(videoId) + ".mp4",
+                        repoBase
+                    ).href;
+
+                    player.onerror = () => {
+                        document.getElementById("status").textContent =
+                            "Could not play video. Check the filename.";
+                    };
+                })
+                .catch(error => {
+                    document.getElementById("status").textContent =
+                        error.message;
+                });
+        }
+    </script>
+
+</body>
+</html>
